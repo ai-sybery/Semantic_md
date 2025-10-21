@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTIFACT id="ETL_VALIDATION_GGE">
+  <PURPOSE>Провести сквозную валидацию ETL-пайплайна для сметы формата ГГЭ, от импорта до трансформации, с проверкой метрик на каждом этапе.</PURPOSE>
+  <KEYWORDS>ETL, validation, GGE, pipeline, data quality</KEYWORDS>
+
+  <BODY>
+    <DOCUMENT_PLAN>
+      <STEP id="1" name="Setup">
+        <PURPOSE>Инициализация хранилищ.</PURPOSE>
+        <TOOL>initialize_storage</TOOL>
+        <PARAMS>{}</PARAMS>
+      </STEP>
+
+      <STEP id="2" name="Import to Staging">
+        <PURPOSE>Импорт сырых данных в Staging.</PURPOSE>
+        <TOOL>import_to_staging</TOOL>
+        <PARAMS>
+          {
+            "file_path": "etl_app/data/smeta_gge.csv"
+          }
+        </PARAMS>
+      </STEP>
+
+      <STEP id="3" name="Validate Staging Metrics">
+        <PURPOSE>Проверка метрик после импорта в Staging.</PURPOSE>
+        <TOOL>validate_metrics</TOOL>
+        <PARAMS>
+          {
+            "actual_metrics": "{{step_2_output}}",
+            "expected_metrics": {
+              "total_financial_cost": 253000.0,
+              "total_rows": 5,
+              "distinct_positions": 5
+            }
+          }
+        </PARAMS>
+      </STEP>
+
+      <STEP id="4" name="Transform to Canonical">
+        <PURPOSE>Трансформация данных из Staging в Canonical модель.</PURPOSE>
+        <TOOL>transform_to_canonical</TOOL>
+        <PARAMS>
+          {
+            "staging_metrics": "{{step_2_output}}"
+          }
+        </PARAMS>
+      </STEP>
+
+      <STEP id="5" name="Validate Canonical Metrics">
+        <PURPOSE>Проверка метрик после трансформации в Canonical модель.</PURPOSE>
+        <TOOL>validate_metrics</TOOL>
+        <PARAMS>
+          {
+            "actual_metrics": "{{step_4_output}}",
+            "expected_metrics": {
+              "total_canonical_cost": 253000.0,
+              "positions_count": 5,
+              "broken_links_count": 0
+            }
+          }
+        </PARAMS>
+      </STEP>
+    </DOCUMENT_PLAN>
+  </BODY>
+
+  <LINKS>
+    <LINK to="initialize_storage" type="uses"/>
+    <LINK to="import_to_staging" type="uses"/>
+    <LINK to="transform_to_canonical" type="uses"/>
+    <LINK to="validate_metrics" type="uses"/>
+  </LINKS>
+</ARTIFACT>

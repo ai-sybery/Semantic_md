@@ -1,0 +1,6 @@
+
+position_code,period,task_description,quantity,unit_price,cost_smr
+GGE-2024-01,2024-01-01,"Task A: Foundation",100,500.00,50000.00
+GGE-2024-02,2024-01-01,"Task B: Walls",250,300.00,75000.00
+GGE-2024-03,2024-02-01,"Task C: Roof",80,1250.00,100000.00
+GGE-2024-04,2024-02-01,"Task D: Finishing",500,760.00,380000.00

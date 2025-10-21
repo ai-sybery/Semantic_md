@@ -1,0 +1,64 @@
+
+<rag_guide id="ETL-Smeta-Validation-v1.0">
+    <header>
+        <name>Гайд по валидации ETL процесса для сметы ГГЭ</name>
+        <description>
+            Этот гайд описывает пошаговый процесс для импорта, трансформации и валидации данных сметы,
+            поступающих в формате CSV, и загрузки их в каноническую модель данных.
+        </description>
+        <version>1.0</version>
+    </header>
+
+    <plan>
+        <step name="Setup: Initialize Storage">
+            <description>Подготовка постоянного хранилища для данных.</description>
+            <plugin_name>initialize_storage</plugin_name>
+            <inputs>{}</inputs>
+        </step>
+
+        <step name="Import: CSV to Staging">
+            <description>Импорт исходных CSV данных в промежуточный staging-слой.</description>
+            <plugin_name>import_to_staging</plugin_name>
+            <inputs>
+                {
+                    "csv_file_path": "mock_data/smeta_gge.csv"
+                }
+            </inputs>
+        </step>
+
+        <step name="Validate: Staging Data Metrics">
+            <description>Проверка базовых метрик в staging-слое после импорта.</description>
+            <plugin_name>validate_metrics</plugin_name>
+            <inputs>
+                {
+                    "data_layer": "staging",
+                    "expected_metrics": {
+                        "record_count": 4,
+                        "total_sum_cost_total": 605000.00
+                    }
+                }
+            </inputs>
+        </step>
+
+        <step name="Transform: Staging to Canonical">
+            <description>Трансформация данных из staging в каноническую модель.</description>
+            <plugin_name>transform_to_canonical</plugin_name>
+            <inputs>{}</inputs>
+        </step>
+
+        <step name="Validate: Canonical Data Metrics">
+            <description>Финальная проверка метрик в каноническом слое данных.</description>
+            <plugin_name>validate_metrics</plugin_name>
+            <inputs>
+                {
+                    "data_layer": "canonical",
+                    "expected_metrics": {
+                        "record_count": 4,
+                        "total_sum_cost_total": 605000.00,
+                        "columns_exist": ["id", "period", "task_name", "cost_smr_total", "cost_total_vat"]
+                    }
+                }
+            </inputs>
+        </step>
+    </plan>
+</rag_guide>

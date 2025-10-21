@@ -1,0 +1,66 @@
+{
+    "staging": [
+        {
+            "position_code": "GGE-2024-01",
+            "period": "2024-01-01",
+            "task_description": "Task A: Foundation",
+            "quantity": 100,
+            "unit_price": 500.0,
+            "cost_smr": 50000.0
+        },
+        {
+            "position_code": "GGE-2024-02",
+            "period": "2024-01-01",
+            "task_description": "Task B: Walls",
+            "quantity": 250,
+            "unit_price": 300.0,
+            "cost_smr": 75000.0
+        },
+        {
+            "position_code": "GGE-2024-03",
+            "period": "2024-02-01",
+            "task_description": "Task C: Roof",
+            "quantity": 80,
+            "unit_price": 1250.0,
+            "cost_smr": 100000.0
+        },
+        {
+            "position_code": "GGE-2024-04",
+            "period": "2024-02-01",
+            "task_description": "Task D: Finishing",
+            "quantity": 500,
+            "unit_price": 760.0,
+            "cost_smr": 380000.0
+        }
+    ],
+    "canonical": [
+        {
+            "id": "GGE-2024-01",
+            "period": "2024-01-01",
+            "task_name": "Task A: Foundation",
+            "cost_smr_total": 51000.0,
+            "cost_total_vat": 61200.0
+        },
+        {
+            "id": "GGE-2024-02",
+            "period": "2024-01-01",
+            "task_name": "Task B: Walls",
+            "cost_smr_total": 76000.0,
+            "cost_total_vat": 91200.0
+        },
+        {
+            "id": "GGE-2024-03",
+            "period": "2024-02-01",
+            "task_name": "Task C: Roof",
+            "cost_smr_total": 101000.0,
+            "cost_total_vat": 121200.0
+        },
+        {
+            "id": "GGE-2024-04",
+            "period": "2024-02-01",
+            "task_name": "Task D: Finishing",
+            "cost_smr_total": 381000.0,
+            "cost_total_vat": 457200.0
+        }
+    ]
+}
